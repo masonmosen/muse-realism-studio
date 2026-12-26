@@ -1,11 +1,11 @@
 ---
 name: muse-realism-studio
-description: Write photorealistic prompts for Muse built-in video — phone-shot realism, not studio-ad polish. Pick option cards (route, gender, skin, reference, scene, operator, audio) and assemble an English prompt on a fixed realism base. Use when the user wants a video that looks like it was actually shot on a phone, not rendered.
+description: Write photorealistic prompts for Muse Video 2 (Muse built-in video, up to 30s per clip) — phone-shot realism, not studio-ad polish. Pick option cards (route, gender, skin, reference, scene, operator, audio) and assemble an English prompt on a fixed realism base. Use when the user wants a video that looks like it was actually shot on a phone, not rendered.
 ---
 
 # Muse Realism Studio （真人写实）
 
-> Version: v1.0 (2026-12-26). Sister skill to `muse-video-prompt-skill` (general six-part workflow, 1,000+ GitHub stars) — that skill structures any Muse video; this one specializes in photorealism.
+> Version: v1.0 (2026-12-26). Built for Muse Video 2: single clips up to 30 seconds when the duration is stated in the prompt (see §3.3). Sister skill to `muse-video-prompt-skill` (general six-part workflow, 1,000+ GitHub stars) — that skill structures any Muse video; this one specializes in photorealism.
 > Sources: analysis of 7 public cases (X cases 1–4, male adaptation of case 3, cases 5–7), 9 tested videos with 8 case cards, and a December 2025 phone-shot calibration series (§8).
 > Language: this file and all prompt templates are in English. Chinese mirror: `SKILL.zh-CN.md`.
 

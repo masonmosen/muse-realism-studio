@@ -6,7 +6,7 @@ description: Write photorealistic prompts for Muse Video 2 (Muse built-in video,
 # Muse Realism Studio （真人写实）
 
 > Version: v1.0 (2026-12-26). Built for Muse Video 2: single clips up to 30 seconds when the duration is stated in the prompt (see §3.3). Sister skill to `muse-video-prompt-skill` (general six-part workflow, 1,000+ GitHub stars) — that skill structures any Muse video; this one specializes in photorealism.
-> Sources: analysis of 7 public cases (X cases 1–4, male adaptation of case 3, cases 5–7), 9 tested videos with 8 case cards, and a December 2025 phone-shot calibration series (§8).
+> Sources: analysis of 7 public cases (X cases 1–4, male adaptation of case 3, cases 5–7), 9 tested videos with 8 case cards, and a December 2026 phone-shot calibration series (§8).
 > Language: this file and all prompt templates are in English. Chinese mirror: `SKILL.zh-CN.md`.
 
 ## 1. Purpose
@@ -92,7 +92,7 @@ Warm-light scenes (3200K) default to a neutral white-balance counter-phrasing: n
 
 Evidence status: one A/B test (hotel male, 3200K). The de-yellowed version clearly reduced the yellow cast while keeping pores, acne marks and texture; the reviewer's verdict was "yellow came down a bit, feels alive, pass". Honest caveat: it is one newly drawn sample (the face changed too) — supporting evidence, not proof.
 
-### 3.5 Phone-shot standard （手机拍） — core module, calibrated 2025-12-25
+### 3.5 Phone-shot standard （手机拍） — core module, calibrated 2026-12-25
 
 Four style keywords switch the whole look. Say one, get that parameter set:
 
@@ -114,6 +114,13 @@ Four style keywords switch the whole look. Say one, get that parameter set:
 - Subject state: rested and full of energy, not haggard; slight refinement OK
 - Head-to-shoulder proportion natural (shoulder width ≈ 2.5× head width); hair volume as the reference, never puffed up; shooting distance moderate — close wide-angle half-body shots exaggerate the head
 
+**Outdoors, ordinariness beats good weather** (calibrated 2026-12-27, video test):
+- Default to overcast / thin-cloud diffused light; avoid clear blue sky + midday sun — perfect light reads as a promo film
+- Foliage in dull everyday green, muted color; explicitly ban high saturation and filter looks
+- Ground with lived-in traces: wet pavement, fallen leaves, water stains; background with shared bikes and ordinary buildings/street clutter
+- Ordinary-looking subject, bare skin or light makeup, everyday outfit
+- One-line test: realism comes from "ordinary", not from "pretty"
+
 **AI-look diagnosis table** — symptom → cause → fix:
 
 | Symptom | Cause | Fix |
@@ -126,6 +133,7 @@ Four style keywords switch the whole look. Say one, get that parameter set:
 | Eyes too big | Beautification enlarges eyes first | "Eyes exactly as reference: same size, shape, gaze; do not enlarge" — check eyes first on every review |
 | Head looks big | Close wide-angle perspective + puffed hair + long neck | Pull camera back to chest-up framing, shoulder ≈ 2.5× head width, hair volume as reference |
 | Looks haggard | Zero-beauty overshoot | Add state: rested, energetic, good complexion — realism is not exhaustion |
+| Sky too perfect, trees too green | Sunny + saturated = promo-film look | Switch to overcast diffused light, dull-green foliage, wet ground with fallen leaves, everyday clutter; ban saturation and filters |
 
 ## 4. The three routes in detail
 
@@ -210,7 +218,7 @@ Structure (English prompt): VIDEO FORMAT (16-second video, vertical 9:16, 30fps 
 
 Six-part park portrait · Route A female / male · Route B female / male · Route C hotel female · Route C bathroom male (4000K) · Route C hotel male + de-yellowing A/B (3200K). Nine test videos back these cards; adapted Route A/B prompts ship in `prompts-adapted/`.
 
-### Case card — phone-shot calibration ladder (2025-12-25, stills; parameters and verdicts only)
+### Case card — phone-shot calibration ladder (2026-12-25, stills; parameters and verdicts only)
 
 Six iterations of the same Christmas street scene, one variable changed at a time. Similarity scored by the subject against their own reference photo:
 
@@ -222,6 +230,8 @@ Six iterations of the same Christmas street scene, one variable changed at a tim
 - **v6 Mid distance** — chest-up framing between v4 and v5; proportion natural.
 
 Distilled rule: state full but not haggard, slight polish acceptable, **eyes are the top watch item**, and head-to-shoulder proportion is set by shooting distance, not by the face.
+
+- **Overcast campus, 20s (2026-12-27, video)** — the sunny version of the same scene was judged "not like a phone snapshot" (sky too perfect, trees too green, light too flawless); the overcast three-shot version (wide approach / close profile / back walking away) was judged "very good, just like a phone shot". Conclusion: outdoors, the first realism variable is weather and saturation, not sharpness.
 
 ## 9. Open questions (next test batch)
 
